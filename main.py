@@ -27,7 +27,7 @@ async def read_item(item_id: int):
 async def create_item(item: Item):
     if item.id in fake_items_db:
         raise HTTPException(status_code=400, detail="ID já existe")
-    fake_items_db[item.id] = item.dict()
+    fake_items_db[item.id] = item.model_dump()
     return item
 
 
@@ -37,7 +37,7 @@ async def update_item(item_id: int, item: Item):
         raise HTTPException(status_code=404, detail="Item não encontrado")
     if item_id != item.id:
         raise HTTPException(status_code=400, detail="O ID no corpo não confere com o parâmetro")
-    fake_items_db[item_id] = item.dict()
+    fake_items_db[item_id] = item.model_dump()
     return item
 
 @app.delete("/items/{item_id}", status_code=204)
@@ -46,4 +46,3 @@ async def delete_item(item_id: int):
         raise HTTPException(status_code=404, detail="Item não encontrado")
     del fake_items_db[item_id]
     # 204 No Content → não retornamos nada
-
